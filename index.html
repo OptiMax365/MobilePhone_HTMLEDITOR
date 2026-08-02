@@ -17,13 +17,12 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: #1e1e1e;
     color: #d4d4d4;
-    width: 100dvw;
-    height: 100dvh;
+    width: 100vw;
+    height: 100vh;
     overflow: hidden;
     position: relative;
   }
 
-  /* Top Bar */
   .top-bar {
     position: absolute;
     top: 0;
@@ -35,6 +34,1130 @@
     border-bottom: 2px solid #007acc;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    z-index: 500;
+  }
+
+  .app-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #007acc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .top-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 6px 12px;
+    background: #0e639c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .btn:active {
+    transform: scale(0.95);
+    background: #1177bb;
+  }
+
+  #previewContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #1e1e1e;
+    z-index: 1;
+  }
+
+  #desktopView {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #desktopZoomWrapper {
+    transform-origin: top left;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.1s ease-out;
+  }
+
+  #previewFrame, #mobilePreviewFrame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+  }
+
+  #mobileView {
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .phone-frame {
+    position: relative;
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    border-radius: 36px;
+    padding: 18px 12px;
+    box-shadow: 
+      0 0 0 2px #444,
+      0 0 0 4px #222,
+      0 20px 60px rgba(0,0,0,0.8);
+    transform-origin: center center;
+    transition: transform 0.3s ease;
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 24px;
+    background: #1a1a1a;
+    border-radius: 0 0 16px 16px;
+    z-index: 10;
+  }
+
+  .phone-screen {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    width: 375px;
+    height: 667px;
+  }
+
+  #editorCard {
+    position: absolute;
+    top: 60px;
+    left: 10px;
+    width: calc(100% - 20px);
+    height: 110px;
+    min-width: 150px;
+    min-height: 80px;
+    background: #252526;
+    border: 1px solid #3e3e42;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    overflow: hidden;
+  }
+
+  #editorHeader {
+    height: 36px;
+    background: #2d2d30;
+    border-bottom: 1px solid #3e3e42;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    cursor: grab;
+    touch-action: none;
+    flex-shrink: 0;
+  }
+
+  #editorHeader:active {
+    cursor: grabbing;
+  }
+
+  .header-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #cccccc;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+  }
+
+  .header-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .icon-btn {
+    background: #3e3e42;
+    border: none;
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-btn:active {
+    background: #007acc;
+  }
+
+  #fontSizeDisplay {
+    font-size: 11px;
+    color: #ccc;
+    min-width: 32px;
+    text-align: center;
+  }
+
+  #editorContent {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #1e1e1e;
+  }
+
+  #codeHighlighter, #codeEditor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 10px;
+    overflow: auto;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre;
+    word-wrap: normal;
+    border: none;
+    outline: none;
+  }
+
+  #codeHighlighter {
+    color: #d4d4d4;
+    background: transparent;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #codeEditor {
+    color: transparent;
+    background: transparent;
+    caret-color: #ffffff;
+    resize: none;
+    z-index: 2;
+    touch-action: pan-y;
+  }
+
+  #resizeHandle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    cursor: nwse-resize;
+    touch-action: none;
+    z-index: 10;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 4px;
+  }
+
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: rgba(45, 45, 48, 0.95);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid #3e3e42;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 10px;
+    z-index: 500;
+  }
+
+  .view-modes {
+    display: flex;
+    gap: 4px;
+    background: #1e1e1e;
+    padding: 3px;
+    border-radius: 6px;
+  }
+
+  .view-btn {
+    padding: 8px 12px;
+    background: transparent;
+    color: #cccccc;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .view-btn.active {
+    background: #007acc;
+    color: white;
+  }
+
+  .zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #1e1e1e;
+    padding: 3px 6px;
+    border-radius: 6px;
+  }
+
+  .zoom-btn {
+    width: 32px;
+    height: 32px;
+    background: #3e3e42;
+    color: #cccccc;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .zoom-btn:active {
+    background: #007acc;
+    color: white;
+  }
+
+  #zoomLevel {
+    font-size: 12px;
+    color: #cccccc;
+    min-width: 40px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal.visible {
+    display: flex;
+  }
+
+  .modal-content {
+    background: #2d2d30;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .modal-content h2 {
+    color: #007acc;
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+
+  .modal-content p {
+    color: #cccccc;
+    margin-bottom: 15px;
+    font-size: 13px;
+  }
+
+  #qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+    min-height: 100px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #qrcode img {
+    border: 8px solid white;
+    border-radius: 8px;
+    max-width: 100%;
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    color: #cccccc;
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 10;
+  }
+
+  .modal-note {
+    font-size: 11px;
+    color: #888;
+    margin-top: 15px;
+    font-style: italic;
+  }
+
+  .tag { color: #569cd6; }
+  .attr-name { color: #9cdcfe; }
+  .attr-value { color: #ce9178; }
+  .comment { color: #6a9955; font-style: italic; }
+  .doctype { color: #569cd6; font-weight: bold; }
+
+  .share-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .share-option {
+    padding: 12px;
+    background: #1e1e1e;
+    border: 1px solid #3e3e42;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  .share-option:hover {
+    background: #2d2d30;
+    border-color: #007acc;
+  }
+
+  .share-option-title {
+    font-weight: 600;
+    color: #007acc;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  .share-option-desc {
+    font-size: 11px;
+    color: #888;
+  }
+
+  .input-group {
+    margin: 15px 0;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 8px;
+    background: #1e1e1e;
+    border: 1px solid #3e3e42;
+    color: #d4d4d4;
+    border-radius: 4px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .input-group button {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: #0e639c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .input-group button:active {
+    background: #1177bb;
+  }
+
+  .status-message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  .status-success {
+    background: rgba(78, 201, 176, 0.2);
+    color: #4ec9b0;
+    border: 1px solid #4ec9b0;
+  }
+
+  .status-error {
+    background: rgba(206, 145, 120, 0.2);
+    color: #ce9178;
+    border: 1px solid #ce9178;
+  }
+
+  .status-info {
+    background: rgba(78, 151, 206, 0.2);
+    color: #4e97ce;
+    border: 1px solid #4e97ce;
+  }
+
+  .spinner {
+    border: 3px solid #3e3e42;
+    border-top: 3px solid #007acc;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 768px) {
+    .top-controls {
+      gap: 4px;
+    }
+    
+    .btn {
+      padding: 5px 8px;
+      font-size: 11px;
+    }
+    
+    .bottom-bar {
+      height: 70px;
+    }
+    
+    .view-btn, .zoom-btn {
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="app-title">⚡ HTML AUTO EDITOR</div>
+  <div class="top-controls">
+    <button class="btn" onclick="resetEditorPosition()">Reset Pos</button>
+    <button class="btn" onclick="clearEditor()">Clear</button>
+    <button class="btn" onclick="updatePreview()">Run</button>
+  </div>
+</div>
+
+<div id="previewContainer">
+  <div id="desktopView">
+    <div id="desktopZoomWrapper">
+      <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups"></iframe>
+    </div>
+  </div>
+
+  <div id="mobileView">
+    <div class="phone-frame" id="phoneFrame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <iframe id="mobilePreviewFrame" sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="editorCard">
+  <div id="editorHeader">
+    <div class="header-title">
+      <span>⠿</span> Code Editor
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="fontSizeDown">-</button>
+      <span id="fontSizeDisplay">14px</span>
+      <button class="icon-btn" id="fontSizeUp">+</button>
+    </div>
+  </div>
+  <div id="editorContent">
+    <pre id="codeHighlighter"><code id="highlightCode"></code></pre>
+    <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+  </div>
+  <div id="resizeHandle">
+    <svg width="16" height="16" viewBox="0 0 16 16" style="pointer-events: none;">
+      <path d="M 10 14 L 14 14 L 14 10" stroke="#007acc" stroke-width="2" fill="none" />
+      <path d="M 6 14 L 14 6" stroke="#007acc" stroke-width="2" fill="none" />
+    </svg>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="view-modes">
+    <button class="view-btn active" id="desktopViewBtn">🖥️ Desktop</button>
+    <button class="view-btn" id="mobileViewBtn">📱 Mobile</button>
+  </div>
+  <div class="zoom-controls">
+    <button class="zoom-btn" id="zoomOutBtn">−</button>
+    <span id="zoomLevel">100%</span>
+    <button class="zoom-btn" id="zoomInBtn">+</button>
+    <button class="zoom-btn" id="resetZoomBtn">↺</button>
+  </div>
+  <button class="btn" id="sendBtn" style="padding: 8px 12px;">📤 Send</button>
+  <button class="btn" id="mobilePreviewBtn" style="padding: 8px 12px;">📱 QR</button>
+</div>
+
+<div class="modal" id="qrModal">
+  <div class="modal-content">
+    <button class="close-modal" id="closeModal">&times;</button>
+    <h2>📱 Send to Phone</h2>
+    <p>Scan QR code to open on your phone</p>
+    <div id="qrcode"></div>
+    <div class="modal-note">Generates a live link that opens instantly when scanned</div>
+  </div>
+</div>
+
+<div class="modal" id="sendModal">
+  <div class="modal-content">
+    <button class="close-modal" id="closeSendModal">&times;</button>
+    <h2>📤 Share Your Code</h2>
+    <p>Choose how to send or share your HTML</p>
+    
+    <div class="share-options">
+      <div class="share-option" id="copyCodeOption">
+        <div class="share-option-title">📋 Copy Code to Clipboard</div>
+        <div class="share-option-desc">Copy the HTML code directly</div>
+      </div>
+      
+      <div class="share-option" id="downloadOption">
+        <div class="share-option-title">💾 Download as File</div>
+        <div class="share-option-desc">Save as .html file</div>
+      </div>
+      
+      <div class="share-option" id="shareLinkOption">
+        <div class="share-option-title">🔗 Generate Shareable Link</div>
+        <div class="share-option-desc">Create a link to share with others</div>
+      </div>
+      
+      <div class="share-option" id="emailOption">
+        <div class="share-option-title">📧 Send via Email</div>
+        <div class="share-option-desc">Email the code to someone</div>
+      </div>
+    </div>
+    
+    <div id="sendStatus"></div>
+  </div>
+</div>
+
+<script>
+const codeEditor = document.getElementById('codeEditor');
+const codeHighlighter = document.getElementById('codeHighlighter');
+const highlightCode = document.getElementById('highlightCode');
+const previewFrame = document.getElementById('previewFrame');
+const mobilePreviewFrame = document.getElementById('mobilePreviewFrame');
+const editorCard = document.getElementById('editorCard');
+const editorHeader = document.getElementById('editorHeader');
+const resizeHandle = document.getElementById('resizeHandle');
+const desktopView = document.getElementById('desktopView');
+const mobileView = document.getElementById('mobileView');
+const desktopViewBtn = document.getElementById('desktopViewBtn');
+const mobileViewBtn = document.getElementById('mobileViewBtn');
+const phoneFrame = document.getElementById('phoneFrame');
+const zoomOutBtn = document.getElementById('zoomOutBtn');
+const zoomInBtn = document.getElementById('zoomInBtn');
+const resetZoomBtn = document.getElementById('resetZoomBtn');
+const zoomLevelDisplay = document.getElementById('zoomLevel');
+const desktopZoomWrapper = document.getElementById('desktopZoomWrapper');
+const mobilePreviewBtn = document.getElementById('mobilePreviewBtn');
+const sendBtn = document.getElementById('sendBtn');
+const qrModal = document.getElementById('qrModal');
+const sendModal = document.getElementById('sendModal');
+const closeModal = document.getElementById('closeModal');
+const closeSendModal = document.getElementById('closeSendModal');
+const qrcodeContainer = document.getElementById('qrcode');
+const fontSizeDisplay = document.getElementById('fontSizeDisplay');
+const sendStatus = document.getElementById('sendStatus');
+
+let isDragging = false;
+let isResizing = false;
+let startX, startY, startLeft, startTop, startWidth, startHeight;
+let updateTimeout = null;
+let currentView = 'desktop';
+let zoomLevel = 1.0;
+let currentFontSize = 14;
+let currentCodeDataUrl = null;
+
+function init() {
+  codeEditor.value = '';
+  highlightCode.innerHTML = '';
+  resetEditorPosition();
+  scalePhoneFrame();
+  setTimeout(updatePreview, 100);
+}
+
+function resetEditorPosition() {
+  editorCard.style.left = '10px';
+  editorCard.style.top = '60px';
+  editorCard.style.width = 'calc(100% - 20px)';
+  editorCard.style.height = '110px';
+}
+
+function updateHighlighting() {
+  const code = codeEditor.value;
+  if (!code || code.trim() === '') {
+    highlightCode.innerHTML = '';
+    return;
+  }
+  
+  let escaped = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  escaped = escaped.replace(/(&lt;!DOCTYPE[^&]*&gt;)/gi, '<span class="doctype">$1</span>');
+  escaped = escaped.replace(/(&lt;\/?)(\w+)([^&]*&gt;)/gi, (match, p1, p2, p3) => {
+    let attrs = p3.replace(/(\w+)=/g, '<span class="attr-name">$1</span>=')
+                  .replace(/"([^"]*)"/g, '<span class="attr-value">"$1"</span>')
+                  .replace(/'([^']*)'/g, '<span class="attr-value">\'$1\'</span>');
+    return `${p1}<span class="tag">${p2}</span>${attrs}`;
+  });
+  escaped = escaped.replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="comment">$1</span>');
+  highlightCode.innerHTML = escaped;
+  
+  codeHighlighter.scrollTop = codeEditor.scrollTop;
+  codeHighlighter.scrollLeft = codeEditor.scrollLeft;
+}
+
+function updatePreview() {
+  const code = codeEditor.value;
+  
+  try {
+    const previewDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+    previewDoc.open();
+    previewDoc.write(code);
+    previewDoc.close();
+  } catch (e) {
+    console.error('Preview update failed:', e);
+  }
+  
+  try {
+    const mobileDoc = mobilePreviewFrame.contentDocument || mobilePreviewFrame.contentWindow.document;
+    mobileDoc.open();
+    mobileDoc.write(code);
+    mobileDoc.close();
+  } catch (e) {
+    console.error('Mobile preview update failed:', e);
+  }
+}
+
+codeEditor.addEventListener('input', () => {
+  updateHighlighting();
+  clearTimeout(updateTimeout);
+  updateTimeout = setTimeout(updatePreview, 300);
+});
+
+codeEditor.addEventListener('scroll', () => {
+  codeHighlighter.scrollTop = codeEditor.scrollTop;
+  codeHighlighter.scrollLeft = codeEditor.scrollLeft;
+});
+
+codeEditor.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const start = codeEditor.selectionStart;
+    const end = codeEditor.selectionEnd;
+    codeEditor.value = codeEditor.value.substring(0, start) + '  ' + codeEditor.value.substring(end);
+    codeEditor.selectionStart = codeEditor.selectionEnd = start + 2;
+    updateHighlighting();
+    updatePreview();
+  }
+});
+
+editorHeader.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button')) return;
+  isDragging = true;
+  startX = e.clientX;
+  startY = e.clientY;
+  const rect = editorCard.getBoundingClientRect();
+  startLeft = rect.left;
+  startTop = rect.top;
+  editorHeader.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+
+editorHeader.addEventListener('pointermove', (e) => {
+  if (!isDragging) return;
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+  let newLeft = startLeft + dx;
+  let newTop = startTop + dy;
+  
+  const maxX = window.innerWidth - editorCard.offsetWidth;
+  const maxY = window.innerHeight - editorCard.offsetHeight;
+  newLeft = Math.max(0, Math.min(newLeft, maxX));
+  newTop = Math.max(0, Math.min(newTop, maxY));
+  
+  editorCard.style.left = newLeft + 'px';
+  editorCard.style.top = newTop + 'px';
+});
+
+editorHeader.addEventListener('pointerup', (e) => {
+  isDragging = false;
+  editorHeader.releasePointerCapture(e.pointerId);
+});
+
+resizeHandle.addEventListener('pointerdown', (e) => {
+  isResizing = true;
+  startX = e.clientX;
+  startY = e.clientY;
+  const rect = editorCard.getBoundingClientRect();
+  startWidth = rect.width;
+  startHeight = rect.height;
+  resizeHandle.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+
+resizeHandle.addEventListener('pointermove', (e) => {
+  if (!isResizing) return;
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+  let newWidth = startWidth + dx;
+  let newHeight = startHeight + dy;
+  
+  newWidth = Math.max(150, newWidth);
+  newHeight = Math.max(80, newHeight);
+  
+  const maxWidth = window.innerWidth - editorCard.offsetLeft;
+  const maxHeight = window.innerHeight - editorCard.offsetTop;
+  newWidth = Math.min(newWidth, maxWidth);
+  newHeight = Math.min(newHeight, maxHeight);
+  
+  editorCard.style.width = newWidth + 'px';
+  editorCard.style.height = newHeight + 'px';
+});
+
+resizeHandle.addEventListener('pointerup', (e) => {
+  isResizing = false;
+  resizeHandle.releasePointerCapture(e.pointerId);
+});
+
+document.getElementById('fontSizeUp').addEventListener('click', () => {
+  if (currentFontSize < 24) {
+    currentFontSize += 2;
+    applyFontSize();
+  }
+});
+
+document.getElementById('fontSizeDown').addEventListener('click', () => {
+  if (currentFontSize > 10) {
+    currentFontSize -= 2;
+    applyFontSize();
+  }
+});
+
+function applyFontSize() {
+  fontSizeDisplay.textContent = currentFontSize + 'px';
+  codeEditor.style.fontSize = currentFontSize + 'px';
+  codeHighlighter.style.fontSize = currentFontSize + 'px';
+  updateHighlighting();
+}
+
+desktopViewBtn.addEventListener('click', () => switchView('desktop'));
+mobileViewBtn.addEventListener('click', () => switchView('mobile'));
+
+function switchView(view) {
+  currentView = view;
+  if (view === 'desktop') {
+    desktopView.style.display = 'block';
+    mobileView.style.display = 'none';
+    desktopViewBtn.classList.add('active');
+    mobileViewBtn.classList.remove('active');
+  } else {
+    desktopView.style.display = 'none';
+    mobileView.style.display = 'flex';
+    mobileViewBtn.classList.add('active');
+    desktopViewBtn.classList.remove('active');
+    setTimeout(scalePhoneFrame, 50);
+  }
+  updatePreview();
+}
+
+function scalePhoneFrame() {
+  if (currentView !== 'mobile') return;
+  const container = mobileView;
+  const containerRect = container.getBoundingClientRect();
+  const frameWidth = 375 + 24;
+  const frameHeight = 667 + 36;
+  const scaleX = (containerRect.width - 40) / frameWidth;
+  const scaleY = (containerRect.height - 40) / frameHeight;
+  const scale = Math.min(scaleX, scaleY, 1);
+  phoneFrame.style.transform = `scale(${scale})`;
+}
+
+zoomInBtn.addEventListener('click', () => { 
+  if (zoomLevel < 2.0) { 
+    zoomLevel = Math.min(2.0, zoomLevel + 0.1); 
+    applyZoom(); 
+  } 
+});
+
+zoomOutBtn.addEventListener('click', () => { 
+  if (zoomLevel > 0.5) { 
+    zoomLevel = Math.max(0.5, zoomLevel - 0.1); 
+    applyZoom(); 
+  } 
+});
+
+resetZoomBtn.addEventListener('click', () => { 
+  zoomLevel = 1.0; 
+  applyZoom(); 
+});
+
+function applyZoom() {
+  zoomLevelDisplay.textContent = Math.round(zoomLevel * 100) + '%';
+  desktopZoomWrapper.style.transform = `scale(${zoomLevel})`;
+  desktopZoomWrapper.style.width = `${100 / zoomLevel}%`;
+  desktopZoomWrapper.style.height = `${100 / zoomLevel}%`;
+}
+
+function clearEditor() {
+  if (confirm('Clear all code?')) {
+    codeEditor.value = '';
+    highlightCode.innerHTML = '';
+    updatePreview();
+  }
+}
+
+function generateDataUrl(code) {
+  try {
+    const blob = new Blob([code], { type: 'text/html' });
+    const reader = new FileReader();
+    return new Promise((resolve, reject) => {
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch (e) {
+    return Promise.reject(e);
+  }
+}
+
+async function generateQRCode() {
+  const code = codeEditor.value;
+  if (!code || code.trim() === '') {
+    qrcodeContainer.innerHTML = '<p style="color: #ce9178; padding: 20px;">Paste HTML code first</p>';
+    return;
+  }
+  
+  qrcodeContainer.innerHTML = '<div class="spinner"></div><p style="color: #4ec9b0;">Generating...</p>';
+  
+  try {
+    const dataUrl = await generateDataUrl(code);
+    currentCodeDataUrl = dataUrl;
+    
+    if (typeof qrcode === 'function') {
+      const qr = qrcode(0, 'M');
+      qr.addData(dataUrl);
+      qr.make();
+      
+      const imgTag = qr.createImgTag(4, 8);
+      qrcodeContainer.innerHTML = `
+        <div style="text-align: center;">
+          ${imgTag}
+          <p style="color: #4ec9b0; margin-top: 15px; font-size: 13px;">✅ Ready to scan!</p>
+          <div class="input-group">
+            <input type="text" value="Scan the QR code above" readonly>
+            <button onclick="openCode()">🌐 Open in New Tab</button>
+          </div>
+        </div>
+      `;
+    } else {
+      qrcodeContainer.innerHTML = `
+        <div style="text-align: center;">
+          <p style="color: #4ec9b0; margin: 20px 0;">QR code library not available</p>
+          <div class="input-group">
+            <button onclick="openCode()" style="padding: 12px 24px;">🌐 Open Code in New Tab</button>
+          </div>
+        </div>
+      `;
+    }
+  } catch (error) {
+    qrcodeContainer.innerHTML = '<p style="color: #ce9178; padding: 20px; font-size: 13px;">Failed to generate QR code. Try again.</p>';
+    console.error('QR generation error:', error);
+  }
+}
+
+function openCode() {
+  if (currentCodeDataUrl) {
+    window.open(currentCodeDataUrl, '_blank');
+  } else {
+    showSendStatus('No code available to open', 'error');
+  }
+}
+
+sendBtn.addEventListener('click', () => {
+  sendStatus.innerHTML = '';
+  sendModal.classList.add('visible');
+});
+
+closeModal.addEventListener('click', () => {
+  qrModal.classList.remove('visible');
+});
+
+closeSendModal.addEventListener('click', () => {
+  sendModal.classList.remove('visible');
+});
+
+qrModal.addEventListener('click', (e) => {
+  if (e.target === qrModal) {
+    qrModal.classList.remove('visible');
+  }
+});
+
+sendModal.addEventListener('click', (e) => {
+  if (e.target === sendModal) {
+    sendModal.classList.remove('visible');
+  }
+});
+
+document.getElementById('copyCodeOption').addEventListener('click', () => {
+  const code = codeEditor.value;
+  if (!code.trim()) {
+    showSendStatus('No code to copy', 'error');
+    return;
+  }
+  
+  navigator.clipboard.writeText(code).then(() => {
+    showSendStatus('✅ Code copied to clipboard!', 'success');
+  }).catch(() => {
+    const textarea = document.createElement('textarea');
+    textarea.value = code;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    showSendStatus('✅ Code copied to clipboard!', 'success');
+  });
+});
+
+document.getElementById('downloadOption').addEventListener('click', () => {
+  const code = codeEditor.value;
+  if (!code.trim()) {
+    showSendStatus('No code to download', 'error');
+    return;
+  }
+  
+  const blob = new Blob([code], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'index.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  showSendStatus('✅ File downloaded!', 'success');
+});
+
+document.getElementById('shareLinkOption').addEventListener('click', async () => {
+  const code = codeEditor.value;
+  if (!code.trim()) {
+    showSendStatus('No code to share', 'error');
+    return;
+  }
+  
+  showSendStatus('<div class="spinner"></div> Generating link...', 'info');
+  
+  try {
+    const dataUrl = await generateDataUrl(code);
+    
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = dataUrl;
+    input.readOnly = true;
+    input.style.width = '100%';
+    input.style.padding = '8px';
+    input.style.marginTop = '10px';
+    input.style.background = '#1e1e1e';
+    input.style.border = '1px solid #3e3e42';
+    input.style.color = '#d4d4d4';
+    input.style.borderRadius = '4px';
+    input.style.fontSize = '10px';
+    input.style.wordBreak = 'break-all';
+    
+    const button = document.createElement('button');
+    button.textContent = '📋 Copy Link';
+    button.style.marginTop = '10px';
+    button.style.padding = '8px 16px';
+    button.style.background = '#0e639c';
+    button.style.color = 'white';
+    button.style.border = 'none';
+    button.style.borderRadius = '4px';
+    button.style.cursor = 'pointer';
+    button.onclick = () => {
+      input.select();
+      document.execCommand('copy');
+      showSendStatus('✅ Link copied!', 'success');
+    };
+    
+    sendStatus.innerHTML = '';
+    sendStatus.appendChild(input);
+    sendStatus.appendChild(button);
+    
+  } catch (error) {
+    showSendStatus('Failed to generate link', 'error');
+  }
+});
+
+document.getElementById('emailOption').addEventListener('click', () => {
+  const code = codeEditor.value;
+  if (!code.trim()) {
+    showSendStatus('No code to email', 'error');
+    return;
+  }
+  
+  const subject = encodeURIComponent('HTML Code from Editor');
+  const body = encodeURIComponent(code);
+  const mailtoLink = `mailto:?subject=${subject}&body=${body}`;
+  
+  window.location.href = mailtoLink;
+  showSendStatus('✅ Opening email client...', 'success');
+});
+
+function showSendStatus(message, type) {
+  sendStatus.innerHTML = `<div class="status-message status-${type}">${message}</div>`;
+}
+
+window.addEventListener('resize', () => {
+  if (currentView === 'mobile') scalePhoneFrame();
+});
+
+init();
+</script>
+</body>
+</html>    align-items: center;
     justify-content: space-between;
     padding: 0 15px;
     z-index: 500;
